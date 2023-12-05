@@ -13,6 +13,7 @@ SimulationModel::SimulationModel(IController& controller)
   entityFactory.AddFactory(new RobotFactory());
   entityFactory.AddFactory(new HumanFactory());
   entityFactory.AddFactory(new HelicopterFactory());
+  entityFactory.AddFactory(new MinionFactory());
 }
 
 SimulationModel::~SimulationModel() {
