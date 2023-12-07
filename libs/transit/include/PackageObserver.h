@@ -1,0 +1,2 @@
+#ifndef PACKAGE_OBSERVER_H_
+#define PACKAGE_OBSERVER_H_
