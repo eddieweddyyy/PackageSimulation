@@ -69,8 +69,8 @@
         </div>
     </div>
     <div><input type="button" value="Schedule Delivery" onclick="schedule()"></div>
-    <div><input type="button" value="Add Human" onclick="addHuman()" style="margin-top: 10px;"></div>
-
+    <div><input type="button" value="Add Human" onclick="addHuman()"></button></div>
+    <div><input type="button" value="Add Minions" onclick="addMinions()"></button></div>
     <div id="nameError"></div>
 
     <script>
@@ -178,17 +178,19 @@
                 $("#name").val("");
             }
         }
-
+        function getRandom(min, max) {
+            return Math.floor(Math.random() * (max - min) + min);
+        }
         var humanID = 1;
-        function addHuman() {
+        function addHuman(){
             api.sendCommand("CreateEntity", {
                 "type": "human",
                 "name": "Human-" + humanID,
                 "mesh": "assets/model/human.glb",
-                "position": [700, 290, 400],
+                "position": [getRandom(-1400, 1500), getRandom(240, 300), getRandom(-800, 800)],
                 "scale": [0.005, 0.005, 0.005],
                 "rotation": [0, 0, 0, 0],
-                "direction": [1, 0, 0],
+                "direction": [1,0,0],
                 "speed": 10.0,
                 "radius": 1.0,
                 "start": 2.0,
@@ -197,6 +199,26 @@
             });
             humanID += 1;
         }
+        var minionID = 1;
+        function addMinions(){
+            for (let i = 0; i < 600; i++) {
+            api.sendCommand("CreateEntity", {
+                "type": "minion",
+                "name": "Minion-" + minionID,
+                "mesh": "assets/model/minion.glb",
+                "position": [getRandom(-1400, 1500), getRandom(240, 300), getRandom(-800, 800)],
+                "scale": [0.005, 0.005, 0.005],
+                "rotation": [0, 0, 0, 0],
+                "direction": [1,0,0],
+                "speed": 10.0,
+                "radius": 1.0,
+                "start": 2.0,
+                "duration": 2.0,
+                "offset": [0, -0.5, 0]
+            });
+            minionID += 1;
+        }
+    }
     </script>
 </body>
 
