@@ -19,7 +19,7 @@
     >
 
 * UML
-    > ![UML Picture](UML.png)
+    > ![UML Picture](docs/UML.png)
 
 * Youtube Video Presentation
     >
