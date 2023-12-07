@@ -58,6 +58,12 @@ class Package : public IEntity {
 
   bool requiresDelivery = true;
 
+  void registerObserver(IObserver* observer);
+
+  void removeObserver(IObserver* observer);
+
+  void notifyObservers();
+
  private:
   Vector3 destination;
   std::string strategyName;
