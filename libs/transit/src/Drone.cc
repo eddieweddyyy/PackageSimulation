@@ -109,3 +109,23 @@ void Drone::update(double dt) {
     }
   }
 }
+
+void Drone::registerObserver(IObserver* observer) {
+
+}
+
+void Drone::removeObserver(IObserver* observer) {
+  
+}
+
+void Drone::notifyObservers(IObserver* observer) {
+  
+}
+
+double Drone::getTimeElapsed() {
+  
+}
+
+void Drone::setTimeElapsed(double time) {
+
+}

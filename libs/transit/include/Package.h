@@ -58,10 +58,21 @@ class Package : public IEntity {
 
   bool requiresDelivery = true;
 
+  /**
+   * @brief
+   * @param  
+   */
   void registerObserver(IObserver* observer);
 
+   /**
+   * @brief
+   * @param  
+   */
   void removeObserver(IObserver* observer);
 
+   /**
+   * @brief 
+   */
   void notifyObservers();
 
  private:

@@ -11,7 +11,8 @@ class IObserver {
   /**
    * @brief A constructor for IObserver
    **/
-   IObserver();
+  IObserver();
+
   /**
    * @brief A destructor for IObserver
    **/
@@ -22,7 +23,7 @@ class IObserver {
    * @brief To update 
    * @param 
    **/
-  virtual void update() = 0;
+  public virtual void update() = 0;
 
 };
 

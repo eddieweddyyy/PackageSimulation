@@ -72,3 +72,15 @@ void IEntity::rotate(double angle) {
   direction.x = dirTmp.x * std::cos(angle) - dirTmp.z * std::sin(angle);
   direction.z = dirTmp.x * std::sin(angle) + dirTmp.z * std::cos(angle);
 }
+
+void IEntity::registerObserver(IObserver* observer) {
+
+}
+
+void IEntity::removeObserver(IObserver* observer) {
+
+}
+
+void IEntity::notifyObservers(IObserver* observer) {
+  
+}

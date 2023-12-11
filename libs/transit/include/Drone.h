@@ -54,12 +54,43 @@ class Drone : public IEntity {
    */
   Drone& operator=(const Drone& drone) = delete;
 
+  /**
+   * @brief
+   * @param  
+   */
+  void registerObserver(IObserver* observer);
+  
+  /**
+   * @brief
+   * @param  
+   */
+  void removeObserver(IObserver* observer);
+  
+  /**
+   * @brief 
+   */
+  void notifyObservers();
+
+  /**
+   * @brief 
+   */
+  double getTimeElapsed();
+
+  /**
+   * @brief 
+   */
+  void setTimeElapsed(double time);
+
+
+
+
  private:
   bool available = false;
   bool pickedUp = false;
   Package* package = nullptr;
   IStrategy* toPackage = nullptr;
   IStrategy* toFinalDestination = nullptr;
+  double timeElapsed = 0;
 };
 
 #endif

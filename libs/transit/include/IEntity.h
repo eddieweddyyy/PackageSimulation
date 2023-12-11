@@ -115,6 +115,23 @@ class IEntity {
    */
   virtual void update(double dt) = 0;
 
+  /**
+   * @brief
+   * @param  
+   */
+  void registerObserver(IObserver* observer);
+
+   /**
+   * @brief
+   * @param  
+   */
+  void removeObserver(IObserver* observer);
+
+   /**
+   * @brief 
+   */
+  void notifyObservers();
+
  protected:
   SimulationModel* model = nullptr;
   int id = -1;

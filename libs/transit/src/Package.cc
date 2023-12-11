@@ -31,3 +31,15 @@ void Package::handOff() {
     owner->receive(this);
   }
 }
+
+void Package::registerObserver(IObserver* observer) {
+
+}
+
+void Package::removeObserver(IObserver* observer) {
+
+}
+
+void Package::notifyObservers() {
+  
+}
