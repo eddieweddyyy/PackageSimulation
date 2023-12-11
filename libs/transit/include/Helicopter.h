@@ -15,9 +15,8 @@
  *  240  < y < 600
  * -800  < z < 800
  */
-class Helicopter : public IEntity {
+class Helicopter : public IEntity, public IObserver {
     public: 
-    
         /**
         * @brief Helicopters are created with a name
         * @param obj JSON object containing the drone's information
@@ -30,45 +29,29 @@ class Helicopter : public IEntity {
         ~Helicopter();
         
         /**
+        * @brief Observes the drone and updates ff
+        */
+        void ObserverUpdate();
+        
+        /**
         * @brief Updates the helicopter's position
         * @param dt Delta time
         */
         void update(double dt);
 
-
+        /**
+        * @brief Gets the maximum amount of time that must elapse before helicopter begins travel to package
+        * @return The double maxTime value 
+        */
+        double getMaxTime();
+        
     private:
         IStrategy* toRandom = nullptr;
+        vector<Package*> packageStorage;
+        vector<bool> availableList;
+        vector<bool> pickedUpList;
+        const double maxTime = 9
+
 };
 
 #endif
-
-
-
-
-
-
-// INCLUDED Helicopter.h File:
-
-// #ifndef Helicopter_H_
-// #define Helicopter_H_
-
-// #include "IEntity.h"
-// #include "IStrategy.h"
-
-// class Helicopter : public IEntity {
-//  public:
-//   /**
-//    * @brief Helicopter are created with a name
-//    * @param obj JSON object containing the drone's information
-//    */
-//   Helicopter(JsonObject& obj);
-
-//   ~Helicopter();
-
-//   void update(double dt);
-
-//  private:
-//   IStrategy* movement = nullptr;
-// };
-
-// #endif

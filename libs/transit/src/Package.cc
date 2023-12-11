@@ -32,14 +32,20 @@ void Package::handOff() {
   }
 }
 
-void Package::registerObserver(IObserver* observer) {
-
-}
-
-void Package::removeObserver(IObserver* observer) {
-
-}
-
-void Package::notifyObservers() {
-  
+void Package::notifyObservers(int type) override {
+  switch(type) {
+    case 1:
+      for(IObserver* observer : observerList) {
+        observer->information.push_back(this.position);
+      }
+      break;
+    case 2:
+      for(IObserver* observer : observerList) {
+        observer->information.push_back(this.timeElapsed);
+      }
+      break;
+    default:
+      std::cerr << "Invalid notification type" << std::endl;
+      break;
+  }
 }

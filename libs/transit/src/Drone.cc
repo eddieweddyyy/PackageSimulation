@@ -118,14 +118,28 @@ void Drone::removeObserver(IObserver* observer) {
   
 }
 
-void Drone::notifyObservers(IObserver* observer) {
-  
+void Drone::notifyObservers(IObserver* observer) override {
+  switch(type) {
+    case 1:
+      for(IObserver* observer : observerList) {
+        observer->information.push_back(this.position);
+      }
+      break;
+    case 2:
+      for(IObserver* observer : observerList) {
+        observer->information.push_back(this.timeElapsed);
+      }
+      break;
+    default:
+      std::cerr << "Invalid notification type" << std::endl;
+      break;
+  }
 }
 
 double Drone::getTimeElapsed() {
-  
+  return this->timeElapsed;
 }
 
 void Drone::setTimeElapsed(double time) {
-
+  this->timeElapsed = time;
 }

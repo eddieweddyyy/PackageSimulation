@@ -18,12 +18,14 @@ class IObserver {
    **/
   virtual ~IObserver() {}
 
- 
   /**
-   * @brief To update 
+   * @brief To update ff
    * @param 
    **/
-  public virtual void update() = 0;
+  virtual void ObserverUpdate() = 0;
+
+  protected:
+    vector<auto> information;
 
 };
 

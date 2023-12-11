@@ -17,7 +17,7 @@ class Package;
  * @brief Represents a drone in a physical system. Drones move using euler
  * integration based on a specified velocity and direction.
  */
-class Drone : public IEntity {
+class Drone : public IEntity, public IObserver {
  public:
   /**
    * @brief Drones are created with a name
@@ -53,36 +53,11 @@ class Drone : public IEntity {
    * so that drones cannot be copied.
    */
   Drone& operator=(const Drone& drone) = delete;
-
-  /**
-   * @brief
-   * @param  
-   */
-  void registerObserver(IObserver* observer);
   
   /**
-   * @brief
-   * @param  
-   */
-  void removeObserver(IObserver* observer);
-  
-  /**
-   * @brief 
+   * @brief Notifies Observer with
    */
   void notifyObservers();
-
-  /**
-   * @brief 
-   */
-  double getTimeElapsed();
-
-  /**
-   * @brief 
-   */
-  void setTimeElapsed(double time);
-
-
-
 
  private:
   bool available = false;
@@ -90,7 +65,6 @@ class Drone : public IEntity {
   Package* package = nullptr;
   IStrategy* toPackage = nullptr;
   IStrategy* toFinalDestination = nullptr;
-  double timeElapsed = 0;
 };
 
 #endif

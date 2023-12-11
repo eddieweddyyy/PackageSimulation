@@ -2,10 +2,12 @@
 #define ENTITY_H_
 
 #include <vector>
+#include <optional>
 
 #include "graph.h"
 #include "math/vector3.h"
 #include "util/json.h"
+#include "IObserver.h"
 
 class SimulationModel;
 
@@ -119,21 +121,34 @@ class IEntity {
    * @brief
    * @param  
    */
-  void registerObserver(IObserver* observer);
+  virtual void registerObserver(IObserver* observer);
 
    /**
-   * @brief
+   * @brief removes Observer from 
    * @param  
    */
-  void removeObserver(IObserver* observer);
+  virtual void removeObserver(IObserver* observer);
 
    /**
+   * @brief Updates observer with information from subject
+   * nts: pure virtual
+   */
+  virtual void notifyObservers() = 0;
+
+    /**
    * @brief 
    */
-  void notifyObservers();
+  double getTimeElapsed();
+
+  /**
+   * @brief 
+   * @param
+   */
+  void setTimeElapsed(double time);
 
  protected:
   SimulationModel* model = nullptr;
+  vector<IObserver*> observerList;
   int id = -1;
   JsonObject details;
   Vector3 position;
@@ -141,6 +156,7 @@ class IEntity {
   std::string color;
   std::string name;
   double speed = 0;
+  double timeElapsed = 0;
 };
 
 #endif

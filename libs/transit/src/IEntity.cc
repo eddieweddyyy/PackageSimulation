@@ -1,5 +1,6 @@
 #include "IEntity.h"
 
+
 IEntity::IEntity() {
   static int currentId = 0;
   id = currentId;
@@ -74,13 +75,9 @@ void IEntity::rotate(double angle) {
 }
 
 void IEntity::registerObserver(IObserver* observer) {
-
+  observerList.push_back(observer);
 }
 
 void IEntity::removeObserver(IObserver* observer) {
-
-}
-
-void IEntity::notifyObservers(IObserver* observer) {
-  
+  observerList.erase(observer);
 }

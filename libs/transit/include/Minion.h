@@ -15,9 +15,8 @@
  *  240  < y < 300
  * -800  < z < 800
  */
-class Minion : public IEntity {
+class Minion : public IEntity, public IObserver {
     public: 
-    
         /**
         * @brief Minion is created with a name
         * @param obj JSON object containing the drone's information
