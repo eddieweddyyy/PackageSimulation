@@ -5,6 +5,7 @@
 #include "RobotFactory.h"
 #include "HumanFactory.h"
 #include "HelicopterFactory.h"
+#include "MinionFactory.h"
 
 SimulationModel::SimulationModel(IController& controller)
     : controller(controller) {
@@ -36,7 +37,8 @@ IEntity* SimulationModel::createEntity(JsonObject& entity) {
     controller.addEntity(*myNewEntity);
     entities[myNewEntity->getId()] = myNewEntity;
   }
-
+  HelicopterFactory helicopterFactory;
+  this->helicopter = dynamic_cast<Helicopter*>(helicopterFactory.CreateEntity(entity));
   return myNewEntity;
 }
 

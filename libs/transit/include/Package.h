@@ -4,12 +4,14 @@
 #include <vector>
 
 #include "IEntity.h"
+#include "IObserver.h"
 #include "math/vector3.h"
 #include "util/json.h"
+#include "Subject.h"
 
 class Robot;
 
-class Package : public IEntity, public IObserver {
+class Package : public IEntity, public Subject {
  public:
   /**
    * @brief Constructor
@@ -25,7 +27,6 @@ class Package : public IEntity, public IObserver {
 
   /**
    * @brief Returns the name of the strategy for this package
-   * 
    * @returns String name of strategy
    */
   std::string getStrategyName() const;
@@ -56,18 +57,15 @@ class Package : public IEntity, public IObserver {
    */
   void handOff();
 
-  bool requiresDelivery = true;
+  time_t getCreationTime();
 
-  /**
-   * @brief Notifies Observer with position (1) or 
-   * time elapsed (2) since package creation
-  */
-  void notifyObservers(int type);
+  bool requiresDelivery = true;
 
  private:
   Vector3 destination;
   std::string strategyName;
   Robot* owner = nullptr;
+  time_t creationTime;
 };
 
 #endif  // PACKAGE_H

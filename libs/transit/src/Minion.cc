@@ -28,3 +28,5 @@ void Minion::update(double dt) {
     toRandom = nullptr;
   }
 }
+
+void Minion::ObserverUpdate() {}

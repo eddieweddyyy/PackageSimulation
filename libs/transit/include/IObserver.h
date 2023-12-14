@@ -4,29 +4,19 @@
 #include "IEntity.h"
 
 /**
- * @brief class for IObserver
+ * @brief Observer interface
  **/
 class IObserver {
  public:
   /**
-   * @brief A constructor for IObserver
+   * @brief destructor
    **/
-  IObserver();
-
+  virtual ~IObserver() = default;
   /**
-   * @brief A destructor for IObserver
-   **/
-  virtual ~IObserver() {}
-
-  /**
-   * @brief To update ff
+   * @brief To update ??
    * @param 
    **/
   virtual void ObserverUpdate() = 0;
-
-  protected:
-    vector<auto> information;
-
 };
 
 #endif

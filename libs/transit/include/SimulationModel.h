@@ -3,6 +3,8 @@
 
 #include "CompositeFactory.h"
 #include "Drone.h"
+#include "Helicopter.h"
+#include "Minion.h"
 #include "IController.h"
 #include "IEntity.h"
 #include "Robot.h"
@@ -78,6 +80,10 @@ class SimulationModel {
   const routing::IGraph* getGraph();
 
   std::deque<Package*> scheduledDeliveries;
+
+  std::deque<Drone*> availableDrones;
+
+  Helicopter* helicopter;
 
  protected:
   IController& controller;

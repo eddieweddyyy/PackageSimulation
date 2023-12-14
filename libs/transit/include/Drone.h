@@ -6,6 +6,8 @@
 #include "IEntity.h"
 #include "IStrategy.h"
 #include "math/vector3.h"
+#include "IObserver.h"
+#include "Helicopter.h"
 
 class Package;
 
@@ -17,7 +19,7 @@ class Package;
  * @brief Represents a drone in a physical system. Drones move using euler
  * integration based on a specified velocity and direction.
  */
-class Drone : public IEntity, public IObserver {
+class Drone : public IObserver, public Subject, public IEntity {
  public:
   /**
    * @brief Drones are created with a name
@@ -53,11 +55,11 @@ class Drone : public IEntity, public IObserver {
    * so that drones cannot be copied.
    */
   Drone& operator=(const Drone& drone) = delete;
-  
+
   /**
-   * @brief Notifies Observer with
-   */
-  void notifyObservers();
+  * @brief Observes the drone and updates ____________________
+  */
+  void ObserverUpdate();
 
  private:
   bool available = false;
@@ -65,6 +67,7 @@ class Drone : public IEntity, public IObserver {
   Package* package = nullptr;
   IStrategy* toPackage = nullptr;
   IStrategy* toFinalDestination = nullptr;
+  Helicopter* helicopter = nullptr;
 };
 
 #endif

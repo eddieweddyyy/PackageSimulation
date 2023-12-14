@@ -4,6 +4,8 @@
 #include <vector>
 
 #include "IEntity.h"
+#include "IObserver.h"
+#include "Package.h"
 #include "IStrategy.h"
 #include "math/vector3.h"
 
@@ -29,7 +31,7 @@ class Helicopter : public IEntity, public IObserver {
         ~Helicopter();
         
         /**
-        * @brief Observes the drone and updates ff
+        * @brief Observes the drone and updates ____________________
         */
         void ObserverUpdate();
         
@@ -38,20 +40,10 @@ class Helicopter : public IEntity, public IObserver {
         * @param dt Delta time
         */
         void update(double dt);
-
-        /**
-        * @brief Gets the maximum amount of time that must elapse before helicopter begins travel to package
-        * @return The double maxTime value 
-        */
-        double getMaxTime();
         
     private:
         IStrategy* toRandom = nullptr;
-        vector<Package*> packageStorage;
-        vector<bool> availableList;
-        vector<bool> pickedUpList;
-        const double maxTime = 9
-
+        std::vector<Package*> packages;
 };
 
 #endif

@@ -27,6 +27,7 @@ Drone::~Drone() {
 void Drone::getNextDelivery() {
   if (model && model->scheduledDeliveries.size() > 0) {
     package = model->scheduledDeliveries.front();
+    package->addObserver(this);
     model->scheduledDeliveries.pop_front();
 
     if (package) {
@@ -82,8 +83,14 @@ void Drone::getNextDelivery() {
 void Drone::update(double dt) {
   if (available)
     getNextDelivery();
-
-  if (toPackage) {
+  
+  if (difftime(time(0), package->getCreationTime()) >= 9) {
+    ObserverUpdate();
+    package = nullptr;
+    available = true;
+    pickedUp = false;
+  }
+  else if (toPackage) {
     toPackage->move(this, dt);
 
     if (toPackage->isCompleted()) {
@@ -110,36 +117,6 @@ void Drone::update(double dt) {
   }
 }
 
-void Drone::registerObserver(IObserver* observer) {
-
-}
-
-void Drone::removeObserver(IObserver* observer) {
-  
-}
-
-void Drone::notifyObservers(IObserver* observer) override {
-  switch(type) {
-    case 1:
-      for(IObserver* observer : observerList) {
-        observer->information.push_back(this.position);
-      }
-      break;
-    case 2:
-      for(IObserver* observer : observerList) {
-        observer->information.push_back(this.timeElapsed);
-      }
-      break;
-    default:
-      std::cerr << "Invalid notification type" << std::endl;
-      break;
-  }
-}
-
-double Drone::getTimeElapsed() {
-  return this->timeElapsed;
-}
-
-void Drone::setTimeElapsed(double time) {
-  this->timeElapsed = time;
+void Drone::ObserverUpdate() {
+  model->helicopter; //TODO:
 }

@@ -24,6 +24,8 @@ void Package::initDelivery(Robot* owner) {
   owner->requestedDelivery = false;
   requiresDelivery = false;
   destination = owner->getPosition();
+  creationTime = time(0);
+  notifyObservers();
 }
 
 void Package::handOff() {
@@ -32,20 +34,6 @@ void Package::handOff() {
   }
 }
 
-void Package::notifyObservers(int type) override {
-  switch(type) {
-    case 1:
-      for(IObserver* observer : observerList) {
-        observer->information.push_back(this.position);
-      }
-      break;
-    case 2:
-      for(IObserver* observer : observerList) {
-        observer->information.push_back(this.timeElapsed);
-      }
-      break;
-    default:
-      std::cerr << "Invalid notification type" << std::endl;
-      break;
-  }
+time_t Package::getCreationTime() {
+  return creationTime;
 }

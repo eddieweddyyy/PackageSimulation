@@ -6,6 +6,7 @@
 #include "IEntity.h"
 #include "IStrategy.h"
 #include "math/vector3.h"
+#include "IObserver.h"
 
 /**
  * @class Minions
@@ -33,6 +34,11 @@ class Minion : public IEntity, public IObserver {
         * @param dt Delta time
         */
         void update(double dt);
+
+        /**
+        * @brief Observes the ?? and updates ____________________
+        */
+        void ObserverUpdate();
 
 
     private:

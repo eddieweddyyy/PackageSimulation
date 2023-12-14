@@ -14,24 +14,8 @@ Helicopter::~Helicopter() {
     if (toRandom) delete toRandom;
 }
 
-void Helicopter::ObserverUpdate() {
-  std::optional<vector<double>> timeInfo;
-  try {
-        timeInfo.emplace(information.begin(), information.end());
-        std::vector<double> data = timeInfo.value();
-        for(double time : data) {
-          if(time >= this.getMaxTime()) {
-            this.packageStorage //TODO
-          }
-        }
-
-    } catch (const std::bad_cast& e) {
-        std::cerr << "Conversion to std::vector<double> failed: " << e.what() << '\n';
-    }
-}
-
-void Helicopter::update(double dt) {
-  if(!toRandom) {
+void Helicopter::update(double dt) { // Might need to change
+  if (!toRandom) {
     Vector3 currentPosition = this->getPosition();
     Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
     toRandom = new BeelineStrategy(currentPosition, randPos);
@@ -44,6 +28,13 @@ void Helicopter::update(double dt) {
   }
 }
 
-double Helicopter::getMaxTime() {
-  return this->maxTime;
+void Helicopter::ObserverUpdate() {
+  for(Package* package : packages) {
+    if(difftime(time(0), package->getCreationTime()) >= 9) {
+      // TODO: observers to react to changes or events in the subject, enabling 
+      // them to update their state, trigger actions, or handle notifications
+      //  as required by the application's design and requirements.
+
+    }
+  }
 }

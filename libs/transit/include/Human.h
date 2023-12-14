@@ -17,7 +17,7 @@ class Human : public IEntity {
   void update(double dt);
 
  private:
-  IStrategy* movement = nullptr;
+  IStrategy* toRandom = nullptr;
 };
 
 #endif
