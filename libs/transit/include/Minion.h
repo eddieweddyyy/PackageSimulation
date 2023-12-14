@@ -7,6 +7,10 @@
 #include "IStrategy.h"
 #include "math/vector3.h"
 #include "IObserver.h"
+#include "Drone.h"
+#include "Package.h"
+
+class Drone;
 
 /**
  * @class Minions
@@ -40,9 +44,14 @@ class Minion : public IEntity, public IObserver {
         */
         void ObserverUpdate();
 
+        bool chase(Package* package);
+
+        void stopChasing();
 
     private:
         IStrategy* toRandom = nullptr;
+        Drone* drone = nullptr;
+        Package* package = nullptr;
 };
 
 #endif

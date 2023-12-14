@@ -24,8 +24,9 @@ void Package::initDelivery(Robot* owner) {
   owner->requestedDelivery = false;
   requiresDelivery = false;
   destination = owner->getPosition();
-  creationTime = time(0);
-  notifyObservers();
+  // creationTime = time(0);
+  setCreationTime(time(0));
+  // notifyObservers();
 }
 
 void Package::handOff() {
@@ -36,4 +37,14 @@ void Package::handOff() {
 
 time_t Package::getCreationTime() {
   return creationTime;
+}
+
+void Package::setCreationTime(time_t t) {
+  this->creationTime = t;
+}
+
+void Package::checkTimeLimitExceeded() {
+  if (difftime(time(0), getCreationTime()) >= 9) {
+    notifyObservers(); // Notifies the observers (e.g., the drone)
+  }
 }

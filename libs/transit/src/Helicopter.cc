@@ -14,27 +14,35 @@ Helicopter::~Helicopter() {
     if (toRandom) delete toRandom;
 }
 
-void Helicopter::update(double dt) { // Might need to change
+void Helicopter::update(double dt) {
   if (!toRandom) {
     Vector3 currentPosition = this->getPosition();
     Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
     toRandom = new BeelineStrategy(currentPosition, randPos);
+    Package* package = packages.front();
+    if (pickUp(package)) {
+      toRandom = new BeelineStrategy(this->getPosition(), package->getDestination());
+    }
   } else {
     toRandom->move(this, dt);
+    Package* package = packages.front();
+    package->setPosition(this->getPosition());     
   }
   if (toRandom->isCompleted()) {
     delete toRandom;
     toRandom = nullptr;
+    packages.pop_front();
   }
 }
 
-void Helicopter::ObserverUpdate() {
-  for(Package* package : packages) {
-    if(difftime(time(0), package->getCreationTime()) >= 9) {
-      // TODO: observers to react to changes or events in the subject, enabling 
-      // them to update their state, trigger actions, or handle notifications
-      //  as required by the application's design and requirements.
-
-    }
+bool Helicopter::pickUp(Package* package) {
+  if (package) {
+    packages.push_back(package);
+    Vector3 curr = this->getPosition();
+    Vector3 dest = package->getPosition();
+    toRandom = new BeelineStrategy(curr, dest);
+    return true;
   }
+  return false;
 }
+

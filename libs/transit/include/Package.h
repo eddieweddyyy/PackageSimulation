@@ -59,6 +59,10 @@ class Package : public IEntity, public Subject {
 
   time_t getCreationTime();
 
+  void setCreationTime(time_t t);
+
+  void checkTimeLimitExceeded();
+
   bool requiresDelivery = true;
 
  private:

@@ -19,7 +19,7 @@ class Package;
  * @brief Represents a drone in a physical system. Drones move using euler
  * integration based on a specified velocity and direction.
  */
-class Drone : public IObserver, public Subject, public IEntity {
+class Drone : public IEntity, public IObserver, public Subject {
  public:
   /**
    * @brief Drones are created with a name

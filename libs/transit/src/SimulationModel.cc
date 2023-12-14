@@ -37,8 +37,6 @@ IEntity* SimulationModel::createEntity(JsonObject& entity) {
     controller.addEntity(*myNewEntity);
     entities[myNewEntity->getId()] = myNewEntity;
   }
-  HelicopterFactory helicopterFactory;
-  this->helicopter = dynamic_cast<Helicopter*>(helicopterFactory.CreateEntity(entity));
   return myNewEntity;
 }
 
@@ -79,11 +77,24 @@ void SimulationModel::scheduleTrip(JsonObject& details) {
     }
   }
 
-  if (receiver && package) {
+  Drone* drone = nullptr;
+
+  for (auto& [id, entity] : entities) {
+    if (name == entity->getName()) {
+      if (Drone* d = dynamic_cast<Drone*>(entity)) {
+        drone = d;
+        break;
+      }
+    }
+  }
+
+  if (receiver && package && drone) {
     package->initDelivery(receiver);
     std::string strategyName = details["search"];
     package->setStrategyName(strategyName);
     scheduledDeliveries.push_back(package);
+    availableDrones.push_back(drone);
+    targets.push_back(package);
     controller.sendEventToView("DeliveryScheduled", details);
   }
 }

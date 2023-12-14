@@ -85,6 +85,9 @@ class SimulationModel {
 
   Helicopter* helicopter;
 
+  std::deque<Package*> targets;
+
+
  protected:
   IController& controller;
   std::map<int, IEntity*> entities;

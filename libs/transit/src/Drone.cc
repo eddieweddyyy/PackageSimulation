@@ -17,11 +17,15 @@
 
 Drone::Drone(JsonObject& obj) : IEntity(obj) {
   available = true;
+  if (model) {
+    helicopter = model->helicopter;
+  }
 }
 
 Drone::~Drone() {
   if (toPackage) delete toPackage;
   if (toFinalDestination) delete toFinalDestination;
+  if (helicopter) delete helicopter;
 }
 
 void Drone::getNextDelivery() {
@@ -83,20 +87,14 @@ void Drone::getNextDelivery() {
 void Drone::update(double dt) {
   if (available)
     getNextDelivery();
-  
-  if (difftime(time(0), package->getCreationTime()) >= 9) {
-    ObserverUpdate();
-    package = nullptr;
-    available = true;
-    pickedUp = false;
-  }
-  else if (toPackage) {
+  if (toPackage) {
     toPackage->move(this, dt);
 
     if (toPackage->isCompleted()) {
       delete toPackage;
       toPackage = nullptr;
       pickedUp = true;
+      notifyObservers(); //notify when it's picked up
     }
   } else if (toFinalDestination) {
     toFinalDestination->move(this, dt);
@@ -118,5 +116,19 @@ void Drone::update(double dt) {
 }
 
 void Drone::ObserverUpdate() {
-  model->helicopter; //TODO:
+  if (package) {
+    package->checkTimeLimitExceeded();
+    if (package->requiresDelivery) {
+      // If the time limit is exceeded and delivery is required
+      if (helicopter) {
+        // Assuming there's an available helicopter instance
+        helicopter->pickUp(package);
+        package->removeObserver(this);
+      }
+      // Reset package and drone states after initiating helicopter pickup
+      package = nullptr;
+      available = true;
+      pickedUp = false;
+    } 
+  }
 }

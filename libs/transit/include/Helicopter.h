@@ -9,6 +9,8 @@
 #include "IStrategy.h"
 #include "math/vector3.h"
 
+class Package;
+
 /**
  * @class Helicopter
  * @brief Represents a helicopter in a physical system. helicopter moves using euler
@@ -17,7 +19,7 @@
  *  240  < y < 600
  * -800  < z < 800
  */
-class Helicopter : public IEntity, public IObserver {
+class Helicopter : public IEntity {
     public: 
         /**
         * @brief Helicopters are created with a name
@@ -31,19 +33,20 @@ class Helicopter : public IEntity, public IObserver {
         ~Helicopter();
         
         /**
-        * @brief Observes the drone and updates ____________________
-        */
-        void ObserverUpdate();
-        
-        /**
         * @brief Updates the helicopter's position
         * @param dt Delta time
         */
         void update(double dt);
+
+        /**
+        * @brief 
+        * @param package
+        */
+        bool pickUp(Package* package);
         
     private:
         IStrategy* toRandom = nullptr;
-        std::vector<Package*> packages;
+        std::list<Package*> packages;
 };
 
 #endif
