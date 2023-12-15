@@ -50,8 +50,8 @@ void Minion::ObserverUpdate() {
 bool Minion::chase(Package* package) {
   if (package) {
     Vector3 curr = this->getPosition();
-    Vector3 dest = package->getPosition();
-    toRandom = new AstarStrategy(curr, dest, model->getGraph());
+    // Vector3 dest = package->getPosition();
+    toRandom = new AstarStrategy(curr, package->getPosition(), model->getGraph());
     return true;
   }
   return false;

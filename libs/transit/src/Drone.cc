@@ -17,9 +17,6 @@
 
 Drone::Drone(JsonObject& obj) : IEntity(obj) {
   available = true;
-  if (model) {
-    helicopter = model->helicopter;
-  }
 }
 
 Drone::~Drone() {
@@ -94,6 +91,7 @@ void Drone::update(double dt) {
       delete toPackage;
       toPackage = nullptr;
       pickedUp = true;
+      package->setState(PickedUp);
       notifyObservers(); //notify when it's picked up
     }
   } else if (toFinalDestination) {
@@ -107,6 +105,7 @@ void Drone::update(double dt) {
     if (toFinalDestination->isCompleted()) {
       delete toFinalDestination;
       toFinalDestination = nullptr;
+      package->setState(Delivered);
       package->handOff();
       package = nullptr;
       available = true;
@@ -120,6 +119,9 @@ void Drone::ObserverUpdate() {
     package->checkTimeLimitExceeded();
     if (package->requiresDelivery) {
       // If the time limit is exceeded and delivery is required
+      if (model) {
+        helicopter = model->helicopter;
+      }
       if (helicopter) {
         // Assuming there's an available helicopter instance
         helicopter->pickUp(package);

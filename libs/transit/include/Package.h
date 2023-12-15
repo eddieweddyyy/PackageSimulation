@@ -65,7 +65,14 @@ class Package : public IEntity, public Subject {
 
   bool requiresDelivery = true;
 
+  enum class State { Waiting, BeingStolen, PickedUp , Delivered };
+
+  void setState(State newState);
+
+  State getState();
+
  private:
+  State state = Waiting;
   Vector3 destination;
   std::string strategyName;
   Robot* owner = nullptr;

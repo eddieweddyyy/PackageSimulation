@@ -26,7 +26,9 @@ void Helicopter::update(double dt) {
   } else {
     toRandom->move(this, dt);
     Package* package = packages.front();
-    package->setPosition(this->getPosition());     
+    if (package) {
+      package->setPosition(this->getPosition());
+    }
   }
   if (toRandom->isCompleted()) {
     delete toRandom;
@@ -39,8 +41,8 @@ bool Helicopter::pickUp(Package* package) {
   if (package) {
     packages.push_back(package);
     Vector3 curr = this->getPosition();
-    Vector3 dest = package->getPosition();
-    toRandom = new BeelineStrategy(curr, dest);
+    // Vector3 dest = package->getPosition();
+    toRandom = new BeelineStrategy(curr, package->getPosition());
     return true;
   }
   return false;
