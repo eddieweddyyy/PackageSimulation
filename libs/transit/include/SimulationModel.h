@@ -81,11 +81,11 @@ class SimulationModel {
 
   std::deque<Package*> scheduledDeliveries;
 
-  std::deque<Drone*> availableDrones;
+  // std::deque<Drone*> availableDrones;
 
-  Helicopter* helicopter;
+  // Helicopter* helicopter;
 
-  std::deque<Package*> targets;
+  // std::deque<Package*> targets;
 
 
  protected:

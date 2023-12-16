@@ -19,7 +19,7 @@ class Package;
  * @brief Represents a drone in a physical system. Drones move using euler
  * integration based on a specified velocity and direction.
  */
-class Drone : public IEntity, public IObserver, public Subject {
+class Drone : public IEntity, public Subject {
  public:
   /**
    * @brief Drones are created with a name
@@ -56,18 +56,13 @@ class Drone : public IEntity, public IObserver, public Subject {
    */
   Drone& operator=(const Drone& drone) = delete;
 
-  /**
-  * @brief Observes the drone and updates ____________________
-  */
-  void ObserverUpdate();
 
  private:
   bool available = false;
-  bool pickedUp = false;
+  // bool pickedUp = false;
   Package* package = nullptr;
   IStrategy* toPackage = nullptr;
   IStrategy* toFinalDestination = nullptr;
-  Helicopter* helicopter = nullptr;
 };
 
 #endif

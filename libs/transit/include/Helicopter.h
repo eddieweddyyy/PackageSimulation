@@ -19,7 +19,7 @@ class Package;
  *  240  < y < 600
  * -800  < z < 800
  */
-class Helicopter : public IEntity {
+class Helicopter : public IEntity, public IObserver {
     public: 
         /**
         * @brief Helicopters are created with a name
@@ -42,10 +42,11 @@ class Helicopter : public IEntity {
         * @brief 
         * @param package
         */
-        bool pickUp(Package* package);
+        void ObserverUpdate();
         
     private:
         IStrategy* toRandom = nullptr;
+        IStrategy* toPackage = nullptr;
         std::list<Package*> packages;
 };
 

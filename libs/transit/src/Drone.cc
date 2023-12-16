@@ -22,18 +22,16 @@ Drone::Drone(JsonObject& obj) : IEntity(obj) {
 Drone::~Drone() {
   if (toPackage) delete toPackage;
   if (toFinalDestination) delete toFinalDestination;
-  if (helicopter) delete helicopter;
 }
 
 void Drone::getNextDelivery() {
   if (model && model->scheduledDeliveries.size() > 0) {
     package = model->scheduledDeliveries.front();
-    package->addObserver(this);
     model->scheduledDeliveries.pop_front();
 
-    if (package) {
+    if (package->getState() == Package::State::WaitingDrone) {
       available = false;
-      pickedUp = false;
+      // pickedUp = false;
 
       Vector3 packagePosition = package->getPosition();
       Vector3 finalDestination = package->getDestination();
@@ -90,14 +88,14 @@ void Drone::update(double dt) {
     if (toPackage->isCompleted()) {
       delete toPackage;
       toPackage = nullptr;
-      pickedUp = true;
-      package->setState(PickedUp);
-      notifyObservers(); //notify when it's picked up
+      // pickedUp = true;
+      package->setState(Package::State::PickedUp);
+      package->notifyObservers(); //notify when it's picked up
     }
   } else if (toFinalDestination) {
     toFinalDestination->move(this, dt);
 
-    if (package && pickedUp) {
+    if ((package) && (package->getState() == Package::State::PickedUp)) {
       package->setPosition(position);
       package->setDirection(direction);
     }
@@ -105,32 +103,11 @@ void Drone::update(double dt) {
     if (toFinalDestination->isCompleted()) {
       delete toFinalDestination;
       toFinalDestination = nullptr;
-      package->setState(Delivered);
+      package->setState(Package::State::Delivered);
       package->handOff();
       package = nullptr;
-      available = true;
-      pickedUp = false;
+      // available = true;
+      // pickedUp = false;
     }
-  }
-}
-
-void Drone::ObserverUpdate() {
-  if (package) {
-    package->checkTimeLimitExceeded();
-    if (package->requiresDelivery) {
-      // If the time limit is exceeded and delivery is required
-      if (model) {
-        helicopter = model->helicopter;
-      }
-      if (helicopter) {
-        // Assuming there's an available helicopter instance
-        helicopter->pickUp(package);
-        package->removeObserver(this);
-      }
-      // Reset package and drone states after initiating helicopter pickup
-      package = nullptr;
-      available = true;
-      pickedUp = false;
-    } 
   }
 }

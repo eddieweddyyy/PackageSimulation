@@ -45,6 +45,20 @@ void Package::setCreationTime(time_t t) {
 
 void Package::checkTimeLimitExceeded() {
   if (difftime(time(0), getCreationTime()) >= 9) {
-    notifyObservers(); // Notifies the observers (e.g., the drone)
+    this->setState(State::WaitingHelicopter);
+    notifyObservers(); // Notifies the observers (e.g., the drone and minion)
   }
+}
+
+void Package::packageCreated() {
+  //if package is created, notiftObservers() so that minion gets notified
+  notifyObservers();
+}
+
+void Package::setState(State state) {
+  this->state = state;
+}
+
+Package::State Package::getState() {
+  return this->state;
 }

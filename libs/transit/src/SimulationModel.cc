@@ -77,24 +77,24 @@ void SimulationModel::scheduleTrip(JsonObject& details) {
     }
   }
 
-  Drone* drone = nullptr;
+  // Drone* drone = nullptr;
 
-  for (auto& [id, entity] : entities) {
-    if (name == entity->getName()) {
-      if (Drone* d = dynamic_cast<Drone*>(entity)) {
-        drone = d;
-        break;
-      }
-    }
-  }
+  // for (auto& [id, entity] : entities) {
+  //   if (name == entity->getName()) {
+  //     if (Drone* d = dynamic_cast<Drone*>(entity)) {
+  //       drone = d;
+  //       break;
+  //     }
+  //   }
+  // }
 
-  if (receiver && package && drone) {
+  if (receiver && package) {
     package->initDelivery(receiver);
     std::string strategyName = details["search"];
     package->setStrategyName(strategyName);
     scheduledDeliveries.push_back(package);
-    availableDrones.push_back(drone);
-    targets.push_back(package);
+    // availableDrones.push_back(drone);
+    // targets.push_back(package);
     controller.sendEventToView("DeliveryScheduled", details);
   }
 }

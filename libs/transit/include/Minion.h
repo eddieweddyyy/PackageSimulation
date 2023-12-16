@@ -10,7 +10,7 @@
 #include "Drone.h"
 #include "Package.h"
 
-class Drone;
+class Package;
 
 /**
  * @class Minions
@@ -40,17 +40,14 @@ class Minion : public IEntity, public IObserver {
         void update(double dt);
 
         /**
-        * @brief Observes the ?? and updates ____________________
+        * @brief Observes package and sets the strategy toRandom
+        *   to either move randomly or move towards the package
         */
         void ObserverUpdate();
 
-        bool chase(Package* package);
-
-        void stopChasing();
-
     private:
         IStrategy* toRandom = nullptr;
-        Drone* drone = nullptr;
+        IStrategy* toPackage = nullptr;
         Package* package = nullptr;
 };
 
