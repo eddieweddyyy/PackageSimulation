@@ -17,6 +17,7 @@ Minion::~Minion() {
 
 void Minion::update(double dt) {
   if (!toRandom && !toPackage) {
+    init();
     Vector3 currentPosition = this->getPosition(); 
     Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
     toRandom = new AstarStrategy(currentPosition, randPos, model->getGraph());
@@ -46,7 +47,7 @@ void Minion::update(double dt) {
     }
     
     if (toRandom->isCompleted()) {
-      if(package) {
+      if (package) {
       package->setState(Package::State::Stolen);
       }
     delete toRandom;
@@ -55,13 +56,21 @@ void Minion::update(double dt) {
   }
 }
 
-void Minion::ObserverUpdate() {
+void Minion::init() {
   if (model && model->scheduledDeliveries.size() > 0) {
     package = model->scheduledDeliveries.front();
     package->addObserver(this);
     // model->scheduledDeliveries.pop_front();
   }
-  if (package->getState() == Package::State::Stolen) {
+}
+
+void Minion::ObserverUpdate() {
+  // if (model && model->scheduledDeliveries.size() > 0) {
+  //   package = model->scheduledDeliveries.front();
+  //   // package->addObserver(this);
+  // //   // model->scheduledDeliveries.pop_front();
+  // }
+  if (package->getState() == Package::State::Stolen || package->getState() == Package::State::PickedUp) {
     Vector3 currentPosition = this->getPosition(); 
     Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
     toRandom = new AstarStrategy(currentPosition, randPos, model->getGraph());

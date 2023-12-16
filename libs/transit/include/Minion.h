@@ -45,6 +45,8 @@ class Minion : public IEntity, public IObserver {
         */
         void ObserverUpdate();
 
+        void init();
+
     private:
         IStrategy* toRandom = nullptr;
         IStrategy* toPackage = nullptr;

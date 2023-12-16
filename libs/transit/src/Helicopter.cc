@@ -12,7 +12,7 @@ Helicopter::Helicopter(JsonObject &obj) : IEntity(obj) {}
 
 Helicopter::~Helicopter() {
     if (toRandom) delete toRandom;
-    if (toPackage) delete toPackage
+    if (toPackage) delete toPackage;
 }
 
 void Helicopter::update(double dt) {
@@ -27,7 +27,7 @@ void Helicopter::update(double dt) {
     // }
   } else {
     toRandom->move(this, dt);
-    Package* package = packages.front();
+    Package* package = packages.size() > 0 ? packages.front() : nullptr;
     if (package) {
       package->setPosition(this->getPosition());
     }
@@ -35,13 +35,15 @@ void Helicopter::update(double dt) {
   if (toRandom->isCompleted()) {
     delete toRandom;
     toRandom = nullptr;
-    packages.pop_front();
+    if (!packages.empty()) {
+      packages.pop_front();
+    }
   }
 }
 
 void Helicopter::ObserverUpdate() {
   for (Package* package : packages) {
-    if (package->getState() == Package::State::WaitingHelicopter) {
+    if (package && package->getState() == Package::State::WaitingHelicopter) {
       // package->asdfjahsdlf;
     }
   }
