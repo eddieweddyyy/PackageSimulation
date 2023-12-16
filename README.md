@@ -13,7 +13,7 @@
 
 ### Project Overview
 ---
->This is a virtual package delivery simulation. You choose the location and destination of the package, and a drone will fly to pick it up and make a delivery if and only if a minion does not come to steal it first. The drone has a certain amount of time to reach the package before a helicopter comes in and picks it up for delivery instead.   
+> This is a virtual package delivery simulation. You choose the location and destination of the package, and a drone will fly to pick it up and make a delivery if and only if a minion does not come to steal it first. The drone has a certain amount of time to reach the package before a helicopter comes in and picks it up for delivery instead.   
 
 * [Docker](https://hub.docker.com/r/pr0pus/drone_sim)
     >
