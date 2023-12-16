@@ -16,8 +16,10 @@
 > This is a virtual package delivery simulation. You choose the location and destination of the package, and a drone will fly to pick it up and make a delivery if and only if a minion does not come to steal it first. The drone has a certain amount of time to reach the package before a helicopter comes in and picks it up for delivery instead.   
 
 * [Docker](https://hub.docker.com/r/pr0pus/drone_sim)
-    > How to run: 
-        1. uwu test
+> To run, please execute these commands:
+1. Pull the image: docker pull pr0pus/drone_sim 
+2. Run the image with Docker: docker run --rm -it -p 8081:8081 pr0pus/drone_sim
+>  To access the simulation, go to the [Virtual Simulation link](http://localhost:8081)
 
 * UML
     > ![UML Picture](docs/UML.png)

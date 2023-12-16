@@ -51,7 +51,7 @@ void Package::checkTimeLimitExceeded() {
 }
 
 void Package::packageCreated() {
-  //if package is created, notiftObservers() so that minion gets notified
+  //if package is created, notifyObservers() so that minion gets notified
   notifyObservers();
 }
 
