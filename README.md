@@ -29,9 +29,9 @@
     
 ### Getting Started
 ---
->
+> 
 
-### Feature Overview
+### Features Overview
 ---
 >
 
