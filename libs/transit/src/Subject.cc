@@ -5,7 +5,6 @@ void Subject::addObserver(IObserver* observer) {
 }
 
 void Subject::removeObserver(IObserver* observer) {
-    // observers.erase(std::remove(observers.begin(), observers.end(), observer), observers.end());
     this->list_observers.remove(observer);
 }
 

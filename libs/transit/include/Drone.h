@@ -7,7 +7,6 @@
 #include "IStrategy.h"
 #include "math/vector3.h"
 #include "IObserver.h"
-#include "Helicopter.h"
 
 class Package;
 
@@ -19,7 +18,7 @@ class Package;
  * @brief Represents a drone in a physical system. Drones move using euler
  * integration based on a specified velocity and direction.
  */
-class Drone : public IEntity, public Subject {
+class Drone : public IEntity {
  public:
   /**
    * @brief Drones are created with a name
@@ -34,12 +33,12 @@ class Drone : public IEntity, public Subject {
 
 
   /**
-   * @brief Gets the next delivery in the scheduler
+   * @brief Gets the next delivery in the scheduler and sets the Pacakge State
    */
   void getNextDelivery();
 
   /**
-   * @brief Updates the drone's position
+   * @brief Updates the drone's position and package's information/states
    * @param dt Delta time
    */
   void update(double dt);

@@ -32,22 +32,29 @@ class Helicopter : public IEntity, public IObserver {
         */
         ~Helicopter();
         
-        /**
-        * @brief Updates the helicopter's position
+        /**s
+        * @brief Updates the helicopter's position and package's information/states
         * @param dt Delta time
         */
         void update(double dt);
 
         /**
-        * @brief 
-        * @param package
+        * @brief Updates Helicopter's informations (member variables)
         */
         void ObserverUpdate();
+
+        /**
+        * @brief Initializes the helicopter movement based on the condition that the 
+            helicopter is or is not holding the package 
+        */
+        void init();
         
     private:
+        bool available = false;
         IStrategy* toRandom = nullptr;
         IStrategy* toPackage = nullptr;
-        std::list<Package*> packages;
+        IStrategy* toFinalDestination = nullptr;
+        Package* package = nullptr;
 };
 
 #endif

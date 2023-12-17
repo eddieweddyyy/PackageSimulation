@@ -8,43 +8,86 @@
 
 #include "SimulationModel.h"
 
-Helicopter::Helicopter(JsonObject &obj) : IEntity(obj) {}
+using State = Package::State;
+
+Helicopter::Helicopter(JsonObject &obj) : IEntity(obj) {
+  available = true;
+}
 
 Helicopter::~Helicopter() {
     if (toRandom) delete toRandom;
     if (toPackage) delete toPackage;
+    if (toFinalDestination) delete toFinalDestination;
 }
 
-void Helicopter::update(double dt) {
-  if (!toRandom) {
-    Vector3 currentPosition = this->getPosition();
+void Helicopter::init() {
+  if (model && model->packageForHelicopter.size() > 0) {
+    package = model->packageForHelicopter.front();
+    package->addObserver(this);
+    model->packageForHelicopter.pop_front();
+  } else if (!toRandom && !toPackage) {
     Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
-    toRandom = new BeelineStrategy(currentPosition, randPos);
-
-    // Package* package = packages.front();
-    // if (pickUp(package)) {
-    //   toRandom = new BeelineStrategy(this->getPosition(), package->getDestination());
-    // }
-  } else {
-    toRandom->move(this, dt);
-    Package* package = packages.size() > 0 ? packages.front() : nullptr;
-    if (package) {
-      package->setPosition(this->getPosition());
-    }
+    toRandom = new BeelineStrategy(position, randPos);
   }
-  if (toRandom->isCompleted()) {
-    delete toRandom;
-    toRandom = nullptr;
-    if (!packages.empty()) {
-      packages.pop_front();
+}
+
+
+void Helicopter::update(double dt) {
+  if(available) {
+    init();
+  }
+  if (package->getState() != State::Stolen) {
+    delete toPackage;
+    toPackage = nullptr;
+    available = true;
+  }
+  if (toPackage) {    // If on the way to package
+    toPackage->move(this, dt);
+
+    if (toPackage->isCompleted()) {
+      delete toPackage;
+      toPackage = nullptr;
+      package->setState(State::PickedUp);
+      toFinalDestination = new BeelineStrategy(
+          package->getPosition(),
+          package->getDestination());
+    }
+  } 
+  else if (toFinalDestination) {  // If on the way to final destination with package
+    toFinalDestination->move(this, dt);
+
+    if ((package) && (package->getState() == State::PickedUp) && package->getState() != State::Stolen) {
+      package->setPosition(position);
+      package->setDirection(direction);
+    }
+
+    if (toFinalDestination->isCompleted()) {
+      delete toFinalDestination;
+      toFinalDestination = nullptr;
+      package->setState(State::Delivered);
+      package->handOff();
+      package = nullptr;
+      available = true;
+    }
+  } 
+  else if (toRandom) {    // If on the way to random position
+    toRandom->move(this, dt);
+    if (toRandom->isCompleted()) {
+      delete toRandom;
+      toRandom = nullptr;
     }
   }
 }
 
 void Helicopter::ObserverUpdate() {
-  for (Package* package : packages) {
-    if (package && package->getState() == Package::State::WaitingHelicopter) {
-      // package->asdfjahsdlf;
+  if (package->getState() == State::WaitingHelicopter && available) {
+    available = false;
+    if (toRandom) {
+      delete toRandom;
+      toRandom = nullptr;
     }
+    Vector3 packagePosition = package->getPosition();
+    toPackage = new BeelineStrategy(position, packagePosition);
   }
 }
+

@@ -15,28 +15,36 @@ Minion::~Minion() {
     if (toPackage) delete toPackage;
 }
 
-void Minion::update(double dt) {
-  if (!toRandom && !toPackage) {
-    init();
-    Vector3 currentPosition = this->getPosition(); 
-    Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
-    toRandom = new AstarStrategy(currentPosition, randPos, model->getGraph());
+void Minion::init() {
+  if (model && model->packageForMinion.size() > 0) {
+    package = model->packageForMinion.front();
+    package->addObserver(this);
+    model->packageForMinion.pop_front();
+  } else if (!toRandom && !toPackage) {
+    Vector3 randPos = 
+      Vector3(
+        (-1400 + rand() % 1500), 
+          (240 + rand() % 600), 
+            (-800 + rand() % 800));
+    toRandom = new AstarStrategy(position, randPos, model->getGraph());
   }
+}
+
+void Minion::update(double dt) {
+  init();
   if (toPackage) {
     toPackage->move(this, dt);
 
     if (toPackage->isCompleted()) {
       delete toPackage;
       toPackage = nullptr;
-
       package->setState(Package::State::Stolen);
-    }
-    else if(package->getState() == Package::State::PickedUp) {
+    } else if (package->getState() == Package::State::PickedUp) {
       package = nullptr;
       delete toPackage;
-      delete toRandom;
-      toPackage = nullptr;
-      toRandom = nullptr;
+      toPackage = nullptr; // do we need this?
+      // delete toRandom;
+      // toRandom = nullptr;
     }
   } else if (toRandom) {
     toRandom->move(this, dt);
@@ -47,38 +55,20 @@ void Minion::update(double dt) {
     }
     
     if (toRandom->isCompleted()) {
-      if (package) {
-      package->setState(Package::State::Stolen);
-      }
-    delete toRandom;
-    toRandom = nullptr;
+      delete toRandom;
+      toRandom = nullptr;
     }
   }
 }
 
-void Minion::init() {
-  if (model && model->scheduledDeliveries.size() > 0) {
-    package = model->scheduledDeliveries.front();
-    package->addObserver(this);
-    // model->scheduledDeliveries.pop_front();
-  }
-}
-
 void Minion::ObserverUpdate() {
-  // if (model && model->scheduledDeliveries.size() > 0) {
-  //   package = model->scheduledDeliveries.front();
-  //   // package->addObserver(this);
-  // //   // model->scheduledDeliveries.pop_front();
-  // }
-  if (package->getState() == Package::State::Stolen || package->getState() == Package::State::PickedUp) {
-    Vector3 currentPosition = this->getPosition(); 
-    Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
-    toRandom = new AstarStrategy(currentPosition, randPos, model->getGraph());
-  }
-  else {
-    Vector3 curr = this->getPosition();
-    Vector3 packagePosition = package->getPosition();
-    // Vector3 dest = package->getPosition();
-    toPackage = new AstarStrategy(curr, packagePosition, model->getGraph());
-  }
+  if (package->getState() == Package::State::WaitingHelicopter
+    || package->getState() == Package::State::WaitingDrone) {
+      if (toRandom) {
+        delete toRandom;
+        toRandom = nullptr;
+      }
+  Vector3 packagePosition = package->getPosition();
+  toPackage = new AstarStrategy(position, packagePosition, model->getGraph());
+  } 
 }
