@@ -79,7 +79,8 @@ class Package : public IEntity, public Subject {
     in a way, the "notification" for the entities 
     observing it
   */
-  enum class State { WaitingDrone, WaitingHelicopter, Stolen, PickedUp , Delivered };
+  enum class State { WaitingDrone,
+    WaitingHelicopter, Stolen, PickedUp , Delivered };
 
   /** 
   * @brief Sets the state of the package

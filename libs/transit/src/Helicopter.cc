@@ -26,14 +26,15 @@ void Helicopter::init() {
     package->addObserver(this);
     model->packageForHelicopter.pop_front();
   } else if (!toRandom && !toPackage) {
-    Vector3 randPos = Vector3((-1400 + rand() % 1500), (240 + rand() % 600), (-800 + rand() % 800));
+    Vector3 randPos = Vector3((-1400 + rand() % 1500),
+      (240 + rand() % 600), (-800 + rand() % 800));
     toRandom = new BeelineStrategy(position, randPos);
   }
 }
 
 
 void Helicopter::update(double dt) {
-  if(available) {
+  if (available) {
     init();
   }
   if (package->getState() != State::Stolen) {
@@ -52,11 +53,12 @@ void Helicopter::update(double dt) {
           package->getPosition(),
           package->getDestination());
     }
-  } 
-  else if (toFinalDestination) {  // If on the way to final destination with package
+  } else if (toFinalDestination) {
+    // If on the way to final destination with package
     toFinalDestination->move(this, dt);
 
-    if ((package) && (package->getState() == State::PickedUp) && package->getState() != State::Stolen) {
+    if ((package) && (package->getState() == State::PickedUp)
+      && package->getState() != State::Stolen) {
       package->setPosition(position);
       package->setDirection(direction);
     }
@@ -69,8 +71,7 @@ void Helicopter::update(double dt) {
       package = nullptr;
       available = true;
     }
-  } 
-  else if (toRandom) {    // If on the way to random position
+  } else if (toRandom) {   // If on the way to random position
     toRandom->move(this, dt);
     if (toRandom->isCompleted()) {
       delete toRandom;

@@ -21,10 +21,10 @@ void Minion::init() {
     package->addObserver(this);
     model->packageForMinion.pop_front();
   } else if (!toRandom && !toPackage) {
-    Vector3 randPos = 
+    Vector3 randPos =
       Vector3(
-        (-1400 + rand() % 1500), 
-          (240 + rand() % 600), 
+        (-1400 + rand() % 1500),
+          (240 + rand() % 600),
             (-800 + rand() % 800));
     toRandom = new AstarStrategy(position, randPos, model->getGraph());
   }
@@ -42,9 +42,7 @@ void Minion::update(double dt) {
     } else if (package->getState() == Package::State::PickedUp) {
       package = nullptr;
       delete toPackage;
-      toPackage = nullptr; // do we need this?
-      // delete toRandom;
-      // toRandom = nullptr;
+      toPackage = nullptr;
     }
   } else if (toRandom) {
     toRandom->move(this, dt);
@@ -53,7 +51,6 @@ void Minion::update(double dt) {
       package->setPosition(position);
       package->setDirection(direction);
     }
-    
     if (toRandom->isCompleted()) {
       delete toRandom;
       toRandom = nullptr;
@@ -70,5 +67,5 @@ void Minion::ObserverUpdate() {
       }
   Vector3 packagePosition = package->getPosition();
   toPackage = new AstarStrategy(position, packagePosition, model->getGraph());
-  } 
+  }
 }

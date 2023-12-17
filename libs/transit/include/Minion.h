@@ -20,38 +20,36 @@ class Package;
  * -800  < z < 800
  */
 class Minion : public IEntity, public IObserver {
-    public: 
-        /**
-        * @brief Minion is created with a name
-        * @param obj JSON object containing the drone's information
-        */
-        Minion(JsonObject& obj);
+ public:
+  /**
+  * @brief Minion is created with a name
+  * @param obj JSON object containing the drone's information
+  */
+  Minion(JsonObject& obj);
 
-        /**
-        * @brief Destructor
-        */
-        ~Minion();
-        
-        /**
-        * @brief Updates the Minion's position
-        * @param dt Delta time
-        */
-        void update(double dt);
+  /**
+  * @brief Destructor
+  */
+  ~Minion();
 
-        /**
-        * @brief Observes package and sets the strategy toRandom
-        *   to either move randomly or move towards the package
-        */
-        void ObserverUpdate();
+  /**
+  * @brief Updates the Minion's position
+  * @param dt Delta time
+  */
+  void update(double dt);
 
-        void init();
+  /**
+  * @brief Observes package and sets the strategy toRandom
+  *   to either move randomly or move towards the package
+  */
+  void ObserverUpdate();
 
-    private:
-        // bool available = false;
-        IStrategy* toRandom = nullptr;
-        IStrategy* toPackage = nullptr;
-        // IStrategy* toFinalDestination = nullptr;
-        Package* package = nullptr;
+  void init();
+
+ private:
+  IStrategy* toRandom = nullptr;
+  IStrategy* toPackage = nullptr;
+  Package* package = nullptr;
 };
 
 #endif

@@ -33,9 +33,9 @@ void Drone::getNextDelivery() {
     if (package) {
       package->packageCreated();
     }
-    if (package->getState() == State::WaitingDrone) { //if the drone is picked 
+    if (package->getState() == State::WaitingDrone) {
+      // if the drone is picked
       available = false;
-      // pickedUp = false;
 
       Vector3 packagePosition = package->getPosition();
       Vector3 finalDestination = package->getDestination();
@@ -129,4 +129,4 @@ void Drone::update(double dt) {
       available = true;
     }
   }
-} 
+}

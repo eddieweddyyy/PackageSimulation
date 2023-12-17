@@ -3,8 +3,7 @@
 #include "Robot.h"
 
 Package::Package(JsonObject &obj) : IEntity(obj) {
-  setCreationTime(time(0)); // need this?
-
+  setCreationTime(time(0));
 }
 
 Vector3 Package::getDestination() const {
@@ -26,9 +25,7 @@ void Package::initDelivery(Robot* owner) {
   owner->requestedDelivery = false;
   requiresDelivery = false;
   destination = owner->getPosition();
-  // creationTime = time(0);
   setCreationTime(time(0));
-  // notifyObservers();
 }
 
 void Package::handOff() {
@@ -48,12 +45,12 @@ void Package::setCreationTime(time_t t) {
 void Package::checkTimeLimitExceeded() {
   if (difftime(time(0), getCreationTime()) >= 20) {
     this->setState(State::WaitingHelicopter);
-    notifyObservers(); // Notifies the observers (e.g., the drone and minion)
+    notifyObservers();  // Notifies the observers (e.g., the drone and minion)
   }
 }
 
 void Package::packageCreated() {
-  //if package is created, notifyObservers() so that minion gets notified
+  // if package is created, notifyObservers() so that minion gets notified
   notifyObservers();
 }
 
