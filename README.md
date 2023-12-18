@@ -48,7 +48,7 @@
 * Significance
     > Our minions are mischievous and aim to cause nothing but chaos and frustration to the robots in our simulation who only wish to have their packages delivered. We could have chosen a stereotypical 'burglar' rather than a yellow minion, but we decided that it was too cliche. This feature adds a touch of excitement and competition as well as a small time constraint. Regarding excitement, seeing a minion pop up on screen and race against a drone and helicopter to steal a package is strange and unexpected. It's faster than the drone and slower than the helicopter. 
 * Design Pattern Choice & Integration
-    > We decided to use the observer pattern for this feature because it made the most sense to us. When you schedule a delivery, the package notifies the minion that it is able to be picked up (the minion is observing the package). This will cause the minion to begin chasing the package, and if it reaches it, the package will disappear.  
+    > We decided to use the observer pattern for this feature because it made the most sense to us. When you schedule a delivery, the package notifies the minion that it is able to be picked up (the minion is observing the package). This will cause the minion to begin chasing the package, and once it's reached, it will pick up the package and start walking around with it.  
 * Instructions
     > You do not need to do anything in order to see the thieving minion. It will appear automatically once the simulation starts. You cannot add more minions to the simulation like you can humans.  
     
@@ -56,7 +56,7 @@
 * Overview
     > This features a helicopter which initially flies around at random before a package is scheduled a delivery. When you schedule a delivery, the helicopter will wait until the drone runs out of time to retrieve the package before intervening and traveling to it. The package is still at risk of being stolen before it's reached, so the helicopter is also in a small time crunch to reach it. After delivery, it will return to moving around the map at random with the beeline pattern again.   
 * Significance
-    > The addition of the helicopter feature is intended to introduce a time constraint to the simulation. We wanted to be realistic in thinking that people (or robots) get impatient waiting for their packages to be delivered. 
+    > The addition of the helicopter feature is intended to introduce a time constraint to the simulation. We wanted to be realistic in thinking that people (or robots) get impatient waiting for their packages to be delivered, so think of this as overnight Amazon shipping. 
 * Design Pattern Choice & Integration
     > We decided to use the observer pattern for this feature because it made the most sense to us. When you schedule a delivery, it is the drone (and minion) first which travels to the package to deliver it. If that drone takes too long, it is then that the helicopter is notified to begin its trip to the package to pick it up. 
 * Instructions
