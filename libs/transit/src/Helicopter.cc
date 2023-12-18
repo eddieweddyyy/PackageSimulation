@@ -8,8 +8,6 @@
 
 #include "SimulationModel.h"
 
-using State = Package::State;
-
 Helicopter::Helicopter(JsonObject &obj) : IEntity(obj) {
   available = true;
 }
@@ -37,7 +35,7 @@ void Helicopter::update(double dt) {
   if (available) {
     init();
   }
-  if (package->getState() != State::Stolen) {
+  if (package && package->getState() == Package::State::Stolen) {
     delete toPackage;
     toPackage = nullptr;
     available = true;
@@ -48,7 +46,7 @@ void Helicopter::update(double dt) {
     if (toPackage->isCompleted()) {
       delete toPackage;
       toPackage = nullptr;
-      package->setState(State::PickedUp);
+      package->setState(Package::State::PickedUp);
       toFinalDestination = new BeelineStrategy(
           package->getPosition(),
           package->getDestination());
@@ -57,8 +55,8 @@ void Helicopter::update(double dt) {
     // If on the way to final destination with package
     toFinalDestination->move(this, dt);
 
-    if ((package) && (package->getState() == State::PickedUp)
-      && package->getState() != State::Stolen) {
+    if ((package) && (package->getState() == Package::State::PickedUp)
+      && package->getState() != Package::State::Stolen) {
       package->setPosition(position);
       package->setDirection(direction);
     }
@@ -66,7 +64,7 @@ void Helicopter::update(double dt) {
     if (toFinalDestination->isCompleted()) {
       delete toFinalDestination;
       toFinalDestination = nullptr;
-      package->setState(State::Delivered);
+      package->setState(Package::State::Delivered);
       package->handOff();
       package = nullptr;
       available = true;
@@ -81,7 +79,7 @@ void Helicopter::update(double dt) {
 }
 
 void Helicopter::ObserverUpdate() {
-  if (package->getState() == State::WaitingHelicopter && available) {
+  if (package->getState() == Package::State::WaitingHelicopter && available) {
     available = false;
     if (toRandom) {
       delete toRandom;

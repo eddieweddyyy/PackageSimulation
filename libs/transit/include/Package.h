@@ -33,21 +33,18 @@ class Package : public IEntity, public Subject {
 
   /**
    * @brief Set the Strategy Name
-   *
    * @param strategyName_ Strategy name
    */
   void setStrategyName(std::string strategyName_);
 
   /**
    * @brief Updates the Package
-   * 
    * @param dt difference in time since last update
    */
   void update(double dt);
 
   /**
    * @brief Sets the attributes for delivery
-   * 
    * @param owner Robot for the package to be delivered to
    */
   void initDelivery(Robot* owner);
@@ -57,30 +54,39 @@ class Package : public IEntity, public Subject {
    */
   void handOff();
 
+  /** 
+  * @brief gets the time of the package's creation
+  * @return a time_t object 
+  */
   time_t getCreationTime();
 
+  /** 
+  * @brief sets the time of the package's creation 
+  * @param[in] t a time_t object
+  */
   void setCreationTime(time_t t);
 
   /** 
   * @brief Checks whether the time limit for waiting to be picked up
   * is exceeded;  sends a notification to the entities observing it 
-    */
+  */
   void checkTimeLimitExceeded();
 
-  /** 
-  * @brief A boolean indicating whether the package needs delivery
-  * @return A boolean
-  */
   bool requiresDelivery = true;
 
+  /** 
+  * @brief This function will notify the observers that the package 
+    has been created
+  */
   void packageCreated();
+  
   /** 
   @brief Sets the state of the package and is, 
     in a way, the "notification" for the entities 
     observing it
   */
   enum class State { WaitingDrone,
-    WaitingHelicopter, Stolen, PickedUp , Delivered };
+    WaitingHelicopter, Stolen, PickedUp, Delivered };
 
   /** 
   * @brief Sets the state of the package

@@ -12,9 +12,10 @@ class IObserver {
    * @brief destructor
    **/
   virtual ~IObserver() = default;
+  
   /**
-   * @brief To update ??
-   * @param 
+   * @brief To update observers' behavior based on
+   * subject's condition
    **/
   virtual void ObserverUpdate() = 0;
 };

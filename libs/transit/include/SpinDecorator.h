@@ -25,6 +25,7 @@ class SpinDecorator : public ICelebrationDecorator {
    * @param dt Delta Time
    */
   void celebrate(IEntity* entity, double dt);
+
  private:
   double spinSpeed = 1;
 };

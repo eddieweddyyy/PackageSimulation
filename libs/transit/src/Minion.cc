@@ -8,7 +8,9 @@
 
 #include "SimulationModel.h"
 
-Minion::Minion(JsonObject &obj) : IEntity(obj) {}
+Minion::Minion(JsonObject &obj) : IEntity(obj) {
+  chasing = false;
+}
 
 Minion::~Minion() {
     if (toRandom) delete toRandom;
@@ -22,23 +24,26 @@ void Minion::init() {
     model->packageForMinion.pop_front();
   } else if (!toRandom && !toPackage) {
     Vector3 randPos =
-      Vector3(
-        (-1400 + rand() % 1500),
-          (240 + rand() % 600),
-            (-800 + rand() % 800));
+      Vector3((-1400 + rand() % 1500),
+        (240 + rand() % 600),
+          (-800 + rand() % 800));
     toRandom = new AstarStrategy(position, randPos, model->getGraph());
   }
 }
 
 void Minion::update(double dt) {
-  init();
+  if (!chasing) {
+    init();
+  }
   if (toPackage) {
     toPackage->move(this, dt);
 
     if (toPackage->isCompleted()) {
       delete toPackage;
       toPackage = nullptr;
+      chasing = false;
       package->setState(Package::State::Stolen);
+
     } else if (package->getState() == Package::State::PickedUp) {
       package = nullptr;
       delete toPackage;
@@ -60,7 +65,9 @@ void Minion::update(double dt) {
 
 void Minion::ObserverUpdate() {
   if (package->getState() == Package::State::WaitingHelicopter
-    || package->getState() == Package::State::WaitingDrone) {
+    || package->getState() == Package::State::WaitingDrone
+    && !chasing) {
+      chasing = true;
       if (toRandom) {
         delete toRandom;
         toRandom = nullptr;

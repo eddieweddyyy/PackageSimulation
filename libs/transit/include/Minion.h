@@ -44,12 +44,17 @@ class Minion : public IEntity, public IObserver {
   */
   void ObserverUpdate();
 
+  /***
+  * @brief Helps establish where the minion moves according to 
+  * whether package is created.  
+  */
   void init();
 
  private:
   IStrategy* toRandom = nullptr;
   IStrategy* toPackage = nullptr;
   Package* package = nullptr;
+  bool chasing = true;
 };
 
 #endif

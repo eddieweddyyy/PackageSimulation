@@ -45,7 +45,7 @@ class Helicopter : public IEntity, public IObserver {
 
     /**
     * @brief Initializes the helicopter movement based on the condition that the 
-        helicopter is or is not holding the package 
+    *  helicopter is or is not holding the package 
     */
     void init();
 

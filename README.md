@@ -49,7 +49,7 @@
 * Design Pattern Choice & Integration
     > We decided to use the observer pattern for this feature because it made the most sense to us. When you schedule a delivery, the package notifies the minion that it is able to be picked up (the minion is observing the package). This will cause the minion to begin chasing the package, and if it reaches it, the package will disappear.  
 * Instructions
-    > You do not need to do anything in order to see the thieving minion. It will appear automatically once the simulation starts. If you want to add/spawn more minions, when on the 'Schedule Delivery' page, there is a button on the bottom left corner which says "add minion." These minions will also try to steal packages. Please do not spawn in too many or the simulation will lag/crash. 
+    > You do not need to do anything in order to see the thieving minion. It will appear automatically once the simulation starts. You cannot add more minions to the simulation like you can humans.  
     
 #### NEW: Helicopter Feature
 * Overview
@@ -59,14 +59,14 @@
 * Design Pattern Choice & Integration
     > We decided to use the observer pattern for this feature because it made the most sense to us. When you schedule a delivery, it is the drone (and minion) first which travels to the package to deliver it. If that drone takes too long, it is then that the helicopter is notified to begin its trip to the package to pick it up. 
 * Instructions
-    > You do not need to do anything in order to see the helicopter. It will appear automatically once the simulation starts. If you would like to see the helicopter in action, you can set the pickup and delivery destinations far apart. 
+    > You do not need to do anything in order to see the helicopter. It will appear automatically once the simulation starts. If you would like to see the helicopter in action, you can set the pickup and delivery destinations far apart and see whether time runs out. 
 
 
 #### Sprint Retrospective
 * How did we organize our sprints?
-    > At the beginning of our project, we decided to split our time into three large sprints, and did our best to categorize each task as something "skeletal" and "logistical" (like UML) to fit into the first sprint; "implementing" and "testing" for the second sprint, and finally the video and README creation/updates.  
+    > At the beginning of our project, we decided to split our time into three large sprints, and did our best to categorize each task as something "skeletal" and "logistical" (like UML) to fit into the first sprint; "implementing" and "testing" for the second sprint, and finally the video and README creation/updates. As for task allocation, it was really an "up for grabs" system. We picked and chose what we thought would be possible to complete arugably individually (like this README file), but ultimately decided that working together as a group on all parts of the project helped us best complete our tasks as well as understand our program. 
 * What went well?
-    > Our group works very well together, and we prefer to work on one thing at a time together. When debugging and writing the program, at least two of us would work on it at a time, and would use the time spent together to discuss the idealized logic, how to implement each line of code, and most importantly, from where things inherit and adopt properties. Sometimes a couple of us would also work on the README or periodically fix the code to fit Google standards or write the Doxygen documentation.
+    > Our group works very well together, and we prefer to work on one thing at a time together. When debugging and writing the program, at least two of us would work on it at a time, and would use the time spent together to discuss the idealized logic, how to structure each line of code (not literally but the logic of it, at least ), and most importantly, from where things inherit and adopt properties. Sometimes a couple of us would also work on the README or periodically fix the code to fit Google standards or write the Doxygen documentation.
 * Any challenges? 
     > idk
 * Anything we'd like to change about the project or process in the future? 

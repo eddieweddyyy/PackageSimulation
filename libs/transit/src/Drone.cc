@@ -30,9 +30,6 @@ void Drone::getNextDelivery() {
   if (model && model->scheduledDeliveries.size() > 0) {
     package = model->scheduledDeliveries.front();
     model->scheduledDeliveries.pop_front();
-    if (package) {
-      package->packageCreated();
-    }
     if (package->getState() == State::WaitingDrone) {
       // if the drone is picked
       available = false;
@@ -105,11 +102,13 @@ void Drone::update(double dt) {
   if (toPackage) {
     toPackage->move(this, dt);
     package->checkTimeLimitExceeded();
+    if (package) {
+      package->packageCreated();
+    }
 
     if (toPackage->isCompleted()) {
       delete toPackage;
       toPackage = nullptr;
-      // pickedUp = true;
       package->setState(State::PickedUp);
     }
   } else if (toFinalDestination) {

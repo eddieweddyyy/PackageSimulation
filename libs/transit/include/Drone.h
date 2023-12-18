@@ -58,7 +58,6 @@ class Drone : public IEntity {
 
  private:
   bool available = false;
-  // bool pickedUp = false;
   Package* package = nullptr;
   IStrategy* toPackage = nullptr;
   IStrategy* toFinalDestination = nullptr;

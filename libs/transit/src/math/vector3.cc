@@ -14,8 +14,8 @@ bool Vector3::operator==(const Vector3& v) const {
 }
 
 double& Vector3::operator[](int i) {
-  if(i < 0 || i >= 3) throw std::out_of_range("i not in range for vector");
-  switch(i) {
+  if (i < 0 || i >= 3) throw std::out_of_range("i not in range for vector");
+  switch (i) {
     case 0: return x;
     case 1: return y;
     case 2: return z;
@@ -24,8 +24,8 @@ double& Vector3::operator[](int i) {
 }
 
 double Vector3::operator[](int i) const {
-  if(i < 0 || i >= 3) throw std::out_of_range("i not in range for vector");
-  switch(i) {
+  if (i < 0 || i >= 3) throw std::out_of_range("i not in range for vector");
+  switch (i) {
     case 0: return x;
     case 1: return y;
     case 2: return z;
@@ -67,7 +67,7 @@ Vector3& Vector3::normalize() {
 }
 
 Vector3 Vector3::unit() const {
-  if(magnitude() < EPS) return (*this);
+  if (magnitude() < EPS) return (*this);
   return (*this)/magnitude();
 }
 

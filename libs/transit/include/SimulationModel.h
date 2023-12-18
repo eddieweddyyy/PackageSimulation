@@ -85,14 +85,6 @@ class SimulationModel {
 
   std::deque<Package*> packageForHelicopter;
 
-
-  // std::deque<Drone*> availableDrones;
-
-  // Helicopter* helicopter;
-
-  // std::deque<Package*> targets;
-
-
  protected:
   IController& controller;
   std::map<int, IEntity*> entities;
