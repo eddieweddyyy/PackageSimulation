@@ -19,6 +19,7 @@
 
 * UML
     > ![UML Picture](docs/UML.png)
+    > What you are looking at is our UML diagram for our two new features.
 
 * Youtube Video Presentation
     >
@@ -36,7 +37,7 @@
 
 * Original Features
     - In the delivery system, you will be able to click twice on the displayed map to (1) select the pickup destination (2) delivery destination. From there, you can choose which pathfinding algorithm the drone will follow in order to pick up and drop off the package to the robot. There are buttons in the bottom left corner, one to officially schedule the delivery, and two for spawning humans and minions, respectively. 
-    - The 'spawn humans' button has no effect on the simulation other than a human existing in the simulation. The 'spawn minion' button will spawn minions which will attempt to steal packages, but be careful not to spawn too many of either, as they will make the simulation very slow and might crash. 
+    - The 'spawn humans' button has no effect on the simulation other than a human existing in the simulation, but be careful not to spawn too many of either, as they will make the simulation very slow and might crash. 
     - When the drone delivers the package to the robot, it will celebrate differently according to which pathfinding algorithm was chosen: Astar = jump, DFS = spin & jump, BFS  = spin twice, and Dijkstra = jump & spin. 
     - While no packages are scheduled for delivery, all entities roam around the map at random (destinations are generated randomly and they follow a beeline pattern to get there).
     - Note: if you'd like to see the paths, toggle the "show all routes" box in the simulation screen. 
