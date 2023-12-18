@@ -28,7 +28,8 @@
 ---
 > To run, please execute these commands:
 1. Pull the image: docker pull eddieweddyyy/team-001-31
-2. Run the image with Docker: docker run --rm -it -p 8081:8081 eddieweddyyy/team-001-31
+2. Build the image: docker build eddieweddyyy/team-001-31
+3. Run the image with Docker: docker run --rm -it -p 8081:8081 eddieweddyyy/team-001-31
 >  To access the simulation, go to the [Virtual Simulation link](http://localhost:8081)
 
 ### Features Overview
