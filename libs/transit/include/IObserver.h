@@ -12,7 +12,7 @@ class IObserver {
    * @brief destructor
    **/
   virtual ~IObserver() = default;
-  
+
   /**
    * @brief To update observers' behavior based on
    * subject's condition

@@ -79,7 +79,7 @@ class Package : public IEntity, public Subject {
     has been created
   */
   void packageCreated();
-  
+
   /** 
   @brief Sets the state of the package and is, 
     in a way, the "notification" for the entities 
