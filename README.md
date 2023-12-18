@@ -16,12 +16,12 @@
 > This is a virtual package delivery simulation. You can choose the location and destination of the package, and a drone will fly to pick it up and make the delivery. It has a certain amount of time to reach the package before a helicopter picks it up instead. There is a catch, though: thieving minions. If the drone or helicopter do not reach the package fast enough, there is a chance that a minion will reach it first and steal it.
 
 * [Docker](https://hub.docker.com/r/eddieweddyyy/team-001-31)
+   > This is the link to our Docker repository where you can run the simulation.
 
 * UML
-    > ![UML Picture](docs/UML.png)
-    > What you are looking at is our UML diagram for our two new features.
+    > ![UML Diagram Picture](docs/UML.png)
 
-* Youtube Video Presentation
+* ![Youtube Video Presentation](https://www.google.com/)
     >
     
 ### Getting Started
