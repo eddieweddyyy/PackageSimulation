@@ -68,6 +68,6 @@
 * What went well?
     > Our group works very well together, and we prefer to work on one thing at a time together. When debugging and writing the program, at least two of us would work on it at a time, and would use the time spent together to discuss the idealized logic, how to structure each line of code (not literally but the logic of it, at least ), and most importantly, from where things inherit and adopt properties. Sometimes a couple of us would also work on the README or periodically fix the code to fit Google standards or write the Doxygen documentation.
 * Any challenges? 
-    > idk
+    > Implementing the observer-subject relationship was very difficult, especially when it came to figuring out how the logic of the notification would work relative to the package; movement for the minions and helicopters was annoyingly tedious because sometimes they would flip on their sides and it took forever to resolve that bug.
 * Anything we'd like to change about the project or process in the future? 
-    > idk  
+    > We would love to have more drones spawn and have Gru be the destination minions would deliver packages to instead. 
