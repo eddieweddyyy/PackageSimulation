@@ -48,6 +48,7 @@ void Minion::update(double dt) {
       package = nullptr;
       delete toPackage;
       toPackage = nullptr;
+      chasing = false;
     }
   } else if (toRandom) {
     toRandom->move(this, dt);
