@@ -21,7 +21,7 @@
 * UML
     > ![UML Diagram Picture](docs/UML.png)
 
-* ![Youtube Video Presentation](https://youtu.be/ZtcyuRhL0wI)
+* [Youtube Video Presentation](https://youtu.be/ZtcyuRhL0wI)
     >
     
 ### Getting Started
